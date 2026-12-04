@@ -5,56 +5,67 @@ import java.time.format.DateTimeFormatter;
 
 /**
  * Models transactions that go in and out of the money manager.
- * 
+ *
  * @author Demetrius McCants
  * @version 1.0
  */
 public class Transaction {
 	private double amount;
 	private LocalDateTime dateTime;
-	private String description;
-	private String type;
+	private String item;
+	private TypeOfTransaction type;
+	private Category category;
+	private Recurrence recurs;
 
 	/**
 	 * Creates transactions using an amount, date, and description of the
 	 * transaction.
-	 * 
+	 *
 	 * @param amount      the amount of the transaction.
 	 * @param dateTime    the date & time at which the transaction occurred.
-	 * @param description the description of what the transaction is.
+	 * @param item        what the transaction is.
 	 * @param type        the type of transaction.
+	 * @param category    the category of the transaction.
+	 * @param recurs      how often the transaction recurs.
 	 * @precondition amount cannot be less than or equal to 0.
-	 * @precondition description cannot be null or empty.
-	 * @postcondition a transaction with an amount, dateTime, and description has
+	 * @precondition item cannot be null or empty.
+	 * @precondition type cannot be null.
+	 * @precondition category cannot be null.
+	 * @precondition recurs cannot be null.
+	 * @postcondition a transaction with an amount, dateTime, description, type, category, and recurrence has
 	 *                been made.
 	 */
-	public Transaction(double amount, LocalDateTime dateTime, String description, String type) {
+	public Transaction(double amount, LocalDateTime dateTime, String item, TypeOfTransaction type, Category category, Recurrence recurs) {
 		if (amount <= 0) {
 			throw new IllegalArgumentException("The amount cannot be less than or equal to 0.");
 		}
-		if (description == null) {
-			throw new IllegalArgumentException("Description cannot be null.");
+		if (item == null) {
+			throw new IllegalArgumentException("Item cannot be null.");
 		}
-		if (description.isEmpty()) {
-			throw new IllegalArgumentException("Description cannot be empty.");
+		if (item.isEmpty()) {
+			throw new IllegalArgumentException("Item cannot be empty.");
 		}
 		if (type == null) {
 			throw new IllegalArgumentException("Type cannot be null.");
 		}
-		if (type.isEmpty()) {
-			throw new IllegalArgumentException("Type cannot be empty.");
+		if (category == null) {
+		    throw new IllegalArgumentException("Category cannot be null");
+		}
+		if (recurs == null) {
+		    throw new IllegalArgumentException("Recurs cannot be null");
 		}
 
 		this.amount = amount;
 		this.dateTime = dateTime;
-		this.description = description;
+		this.item = item;
 		this.type = type;
-
+		this.category = category;
+		this.recurs = recurs;
 	}
 
 	/**
 	 * Gets the amount of the transaction.
-	 * 
+	 *
 	 * @precondition none.
 	 * @return the amount of the transaction.
 	 */
@@ -64,7 +75,7 @@ public class Transaction {
 
 	/**
 	 * Gets the dateTime of the transaction.
-	 * 
+	 *
 	 * @precondition none.
 	 * @return the dateTime of the transaction.
 	 */
@@ -73,35 +84,55 @@ public class Transaction {
 	}
 
 	/**
-	 * Gets the description of the transaction.
-	 * 
+	 * Gets the item of the transaction.
+	 *
 	 * @precondition none.
-	 * @return the description of the transaction.
+	 * @return the item of the transaction.
 	 */
-	public String getDescription() {
-		return this.description;
+	public String getItem() {
+		return this.item;
 	}
 
 	/**
 	 * Gets the type of the transaction.
-	 * 
+	 *
 	 * @precondition none.
 	 * @return the transaction's type.
 	 */
-	public String getType() {
+	public TypeOfTransaction getType() {
 		return this.type;
 	}
 
 	/**
+	* Gets the category of the transaction.
+	*
+	* @precondition none.
+	* @return the transaction's category.
+    */
+	public Category getCategory() {
+	    return this.category;
+	}
+
+	/**
+	 * Gets the recurrence of the transaction.
+	 *
+	 * @precondition none.
+	 * @return the transaction's recurrence.
+	 */
+	public Recurrence getRecurrence() {
+	    return this.recurs;
+	}
+
+	/**
 	 * Provides a textual description of the transaction.
-	 * 
+	 *
 	 * @precondition none.
 	 * @return the description of the transaction.
 	 */
 	public String toString() {
 		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm a");
 		String formattedDate = this.dateTime.format(formatter);
-		return "[" + this.type + "] " + formattedDate + " | $" + this.amount + " - " + this.description;
+		return  "[" + this.recurs + "]" + "[" + this.category +"]" + "[" + this.type + "] " + formattedDate + " | $" + this.amount + " - " + this.item;
 	}
 
 }
